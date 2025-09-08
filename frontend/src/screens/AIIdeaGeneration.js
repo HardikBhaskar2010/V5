@@ -84,8 +84,14 @@ const AIIdeaGeneration = () => {
       setGeneratedIdeas(ideasToShow);
       
       toast.success('Ideas generated successfully!');
-      if (incrementStat) {
-        incrementStat('ideas_generated', ideasToShow.length);
+      
+      // Update stats in localStorage
+      try {
+        const stats = JSON.parse(localStorage.getItem('userStats') || '{}');
+        stats.ideas_generated = (stats.ideas_generated || 0) + ideasToShow.length;
+        localStorage.setItem('userStats', JSON.stringify(stats));
+      } catch (e) {
+        console.warn('Could not update stats:', e);
       }
     } catch (error) {
       setError('Failed to generate ideas. Please try again.');
