@@ -170,25 +170,25 @@ const AIIdeaGeneration = () => {
   };
 
   return (
-    <div className="min-h-screen bg-surface-light dark:bg-surface-dark">
+    <div className="min-h-screen bg-gray-900">
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div className="bg-gray-800 border-b border-gray-700">
+        <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <button
-                onClick={() => navigate('/preferences')}
-                className="btn-outline flex items-center space-x-2"
+                onClick={() => navigate('/components')}
+                className="flex items-center space-x-2 px-4 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-600"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Back</span>
               </button>
               
               <div>
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+                <h1 className="text-2xl font-bold text-white">
                   AI Idea Generation
                 </h1>
-                <p className="text-gray-600 dark:text-gray-400">
+                <p className="text-gray-400">
                   {generatedIdeas.length > 0 
                     ? `${generatedIdeas.length} ideas generated based on your selections`
                     : 'Generating personalized project ideas...'}
@@ -199,7 +199,7 @@ const AIIdeaGeneration = () => {
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => navigate('/library')}
-                className="btn-outline flex items-center space-x-2"
+                className="flex items-center space-x-2 px-4 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-600"
               >
                 <Bookmark className="h-4 w-4" />
                 <span>Library</span>
@@ -209,7 +209,7 @@ const AIIdeaGeneration = () => {
                 <button
                   onClick={generateIdeas}
                   disabled={isLoading}
-                  className="btn-primary flex items-center space-x-2"
+                  className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
                 >
                   <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
                   <span>Generate More</span>
@@ -220,55 +220,18 @@ const AIIdeaGeneration = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Loading State */}
         {isLoading && (
           <div className="flex flex-col items-center justify-center py-16">
-            <AdvancedLoadingSpinner 
-              size="xl" 
-              variant="pulse"
-            />
-            <div className="mt-8 text-center">
-              <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mb-4"></div>
+            <div className="text-center">
+              <h3 className="text-lg font-medium text-white mb-2">
                 Generating Ideas...
               </h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                Our AI is creating personalized project ideas based on your components and preferences
+              <p className="text-gray-400">
+                Our AI is creating personalized project ideas based on your components
               </p>
-            </div>
-            
-            {/* Enhanced Loading Messages */}
-            <div className="mt-6 max-w-md">
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="space-y-3 text-center text-sm text-gray-600 dark:text-gray-400"
-              >
-                <motion.div
-                  className="flex items-center justify-center space-x-2"
-                  animate={{ opacity: [1, 0.5, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <div className="w-3 h-3 bg-primary rounded-full animate-pulse" />
-                  <p>Analyzing your selected components...</p>
-                </motion.div>
-                <motion.div
-                  className="flex items-center justify-center space-x-2"
-                  animate={{ opacity: [1, 0.5, 1] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-                >
-                  <div className="w-3 h-3 bg-secondary rounded-full animate-pulse" />
-                  <p>Matching with your skill level and preferences...</p>
-                </motion.div>
-                <motion.div
-                  className="flex items-center justify-center space-x-2"
-                  animate={{ opacity: [1, 0.5, 1] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-                >
-                  <div className="w-3 h-3 bg-accent rounded-full animate-pulse" />
-                  <p>Creating innovative project ideas...</p>
-                </motion.div>
-              </motion.div>
             </div>
           </div>
         )}
@@ -279,22 +242,22 @@ const AIIdeaGeneration = () => {
             <div className="text-red-500 mb-4">
               <AlertCircle className="h-16 w-16 mx-auto" />
             </div>
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+            <h3 className="text-lg font-medium text-white mb-2">
               Generation Failed
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
+            <p className="text-gray-400 mb-6">
               {error}
             </p>
             <div className="flex items-center justify-center space-x-4">
               <button
                 onClick={() => navigate('/components')}
-                className="btn-outline"
+                className="px-4 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-600"
               >
                 Change Components
               </button>
               <button
                 onClick={generateIdeas}
-                className="btn-primary"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
               >
                 Try Again
               </button>
@@ -303,139 +266,119 @@ const AIIdeaGeneration = () => {
         )}
 
         {/* Generated Ideas */}
-        {generatedIdeas.length > 0 && (
+        {generatedIdeas.length > 0 && !isLoading && (
           <div>
             <div className="mb-8">
               <div className="flex items-center space-x-3 mb-4">
-                <Lightbulb className="h-6 w-6 text-accent" />
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+                <Lightbulb className="h-6 w-6 text-yellow-500" />
+                <h2 className="text-xl font-semibold text-white">
                   Generated Ideas
                 </h2>
               </div>
               
               {/* Selected Components Summary */}
-              <div className="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-lg p-4 mb-6">
-                <h3 className="font-medium text-gray-900 dark:text-white mb-2">
-                  Based on your selected components:
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {selectedComponents.map((component) => (
-                    <span
-                      key={component.id}
-                      className="px-3 py-1 bg-white dark:bg-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 border"
-                    >
-                      {component.name}
-                    </span>
-                  ))}
+              {selectedComponents.length > 0 && (
+                <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-4 mb-6">
+                  <h3 className="font-medium text-white mb-2">
+                    Based on your selected components:
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedComponents.map((component) => (
+                      <span
+                        key={component.id}
+                        className="px-3 py-1 bg-gray-700 rounded-full text-sm font-medium text-gray-300 border border-gray-600"
+                      >
+                        {component.name}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {generatedIdeas.map((idea, index) => (
-                <AnimatedCard
+                <div
                   key={idea.id}
-                  hover3D={true}
-                  clickAnimation={true}
-                  glowEffect={false}
-                  className="p-6 hover:shadow-lg transition-all duration-200"
+                  className="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:bg-gray-750 transition-all duration-300"
                 >
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex-1">
-                        <motion.h3 
-                          className="text-lg font-semibold text-gray-900 dark:text-white mb-2"
-                          layoutId={`idea-title-${idea.id}`}
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-white mb-2">
+                        {idea.title}
+                      </h3>
+                      <p className="text-gray-400 text-sm mb-3">
+                        {idea.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center space-x-2 mb-4">
+                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+                      idea.difficulty === 'Beginner' ? 'bg-green-900/20 text-green-300 border-green-500/30' :
+                      idea.difficulty === 'Intermediate' ? 'bg-yellow-900/20 text-yellow-300 border-yellow-500/30' :
+                      'bg-red-900/20 text-red-300 border-red-500/30'
+                    } border`}>
+                      {idea.difficulty}
+                    </span>
+                    <span className="px-2 py-1 rounded-full text-xs font-medium bg-green-900/20 text-green-300 border-green-500/30 border">
+                      {idea.availability}
+                    </span>
+                    <span className="text-sm font-medium text-blue-400">
+                      {idea.estimated_cost}
+                    </span>
+                  </div>
+
+                  <div className="mb-4">
+                    <h4 className="font-medium text-white mb-2 text-sm">
+                      Required Components:
+                    </h4>
+                    <div className="flex flex-wrap gap-1">
+                      {idea.components?.slice(0, 3).map((component, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2 py-1 bg-gray-700 rounded text-xs text-gray-400"
                         >
-                          {idea.title}
-                        </motion.h3>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm mb-3">
-                          {idea.description}
-                        </p>
-                      </div>
+                          {component}
+                        </span>
+                      ))}
+                      {idea.components?.length > 3 && (
+                        <span className="px-2 py-1 bg-gray-700 rounded text-xs text-gray-400">
+                          +{idea.components.length - 3} more
+                        </span>
+                      )}
                     </div>
+                  </div>
 
-                    <div className="flex items-center space-x-2 mb-4">
-                      <motion.span 
-                        className={`px-2 py-1 rounded-full text-xs font-medium ${getDifficultyColor(idea.difficulty)}`}
-                        whileHover={{ scale: 1.05 }}
-                      >
-                        {idea.difficulty}
-                      </motion.span>
-                      <motion.span 
-                        className={`px-2 py-1 rounded-full text-xs font-medium ${getAvailabilityColor(idea.availability)}`}
-                        whileHover={{ scale: 1.05 }}
-                      >
-                        {idea.availability}
-                      </motion.span>
-                      <motion.span 
-                        className="text-sm font-medium text-primary"
-                        whileHover={{ scale: 1.05 }}
-                      >
-                        {idea.estimated_cost}
-                      </motion.span>
-                    </div>
-
-                    <div className="mb-4">
-                      <h4 className="font-medium text-gray-900 dark:text-white mb-2 text-sm">
-                        Required Components:
-                      </h4>
-                      <div className="flex flex-wrap gap-1">
-                        {idea.components?.slice(0, 3).map((component, idx) => (
-                          <motion.span
-                            key={idx}
-                            className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs text-gray-600 dark:text-gray-400"
-                            whileHover={{ scale: 1.05, backgroundColor: 'rgba(46, 125, 50, 0.1)' }}
-                          >
-                            {component}
-                          </motion.span>
-                        ))}
-                        {idea.components?.length > 3 && (
-                          <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs text-gray-600 dark:text-gray-400">
-                            +{idea.components.length - 3} more
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center space-x-2">
-                      <motion.button
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => setSelectedIdea(idea)}
-                        className="flex-1 btn-outline text-sm py-2 flex items-center justify-center space-x-1"
-                      >
+                  <div className="flex items-center space-x-2">
+                    <button
+                      onClick={() => setSelectedIdea(idea)}
+                      className="flex-1 py-2 px-4 rounded-lg font-medium text-sm bg-gray-700 text-gray-300 hover:bg-gray-600 transition-all duration-200"
+                    >
+                      <div className="flex items-center justify-center space-x-2">
                         <Eye className="h-3 w-3" />
                         <span>View Details</span>
-                      </motion.button>
-                      
-                      <motion.button
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.9 }}
-                        onClick={() => handleSaveIdea(idea)}
-                        disabled={savedIdeas.has(idea.id)}
-                        className={`btn-primary text-sm py-2 px-3 ${
-                          savedIdeas.has(idea.id) ? 'bg-green-500 hover:bg-green-600' : ''
-                        }`}
-                      >
-                        <Heart className={`h-3 w-3 ${savedIdeas.has(idea.id) ? 'fill-current' : ''}`} />
-                      </motion.button>
-                      
-                      <motion.button
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.9 }}
-                        onClick={() => handleShareIdea(idea)}
-                        className="btn-outline text-sm py-2 px-3"
-                      >
-                        <Share2 className="h-3 w-3" />
-                      </motion.button>
-                    </div>
-                  </motion.div>
-                </AnimatedCard>
+                      </div>
+                    </button>
+                    
+                    <button
+                      onClick={() => handleSaveIdea(idea)}
+                      disabled={savedIdeas.has(idea.id)}
+                      className={`py-2 px-3 rounded-lg font-medium text-sm transition-all duration-200 ${
+                        savedIdeas.has(idea.id) ? 'bg-green-600 hover:bg-green-700' : 'bg-blue-600 hover:bg-blue-700'
+                      } text-white`}
+                    >
+                      <Heart className={`h-3 w-3 ${savedIdeas.has(idea.id) ? 'fill-current' : ''}`} />
+                    </button>
+                    
+                    <button
+                      onClick={() => handleShareIdea(idea)}
+                      className="py-2 px-3 rounded-lg font-medium text-sm bg-gray-700 text-gray-300 hover:bg-gray-600 transition-all duration-200"
+                    >
+                      <Share2 className="h-3 w-3" />
+                    </button>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
@@ -447,15 +390,15 @@ const AIIdeaGeneration = () => {
             <div className="text-gray-400 mb-4">
               <Zap className="h-16 w-16 mx-auto" />
             </div>
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+            <h3 className="text-lg font-medium text-white mb-2">
               Ready to Generate Ideas
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
+            <p className="text-gray-400 mb-6">
               Click the button below to start generating personalized project ideas
             </p>
             <button
               onClick={generateIdeas}
-              className="btn-primary"
+              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
             >
               Generate Ideas
             </button>
@@ -463,61 +406,64 @@ const AIIdeaGeneration = () => {
         )}
       </div>
 
-      {/* Enhanced Idea Detail Modal */}
-      <EnhancedModal
-        isOpen={!!selectedIdea}
-        onClose={() => setSelectedIdea(null)}
-        size="lg"
-        animation="scale"
-        closeOnBackdrop={true}
-        closeOnEscape={true}
-      >
-        {selectedIdea && (
-          <div className="p-6">
+      {/* Simple Modal for Idea Details */}
+      {selectedIdea && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-gray-800 border border-gray-700 rounded-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between mb-6">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                <h2 className="text-2xl font-bold text-white mb-2">
                   {selectedIdea.title}
                 </h2>
                 <div className="flex items-center space-x-2 mb-3">
-                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${getDifficultyColor(selectedIdea.difficulty)}`}>
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+                    selectedIdea.difficulty === 'Beginner' ? 'bg-green-900/20 text-green-300 border-green-500/30' :
+                    selectedIdea.difficulty === 'Intermediate' ? 'bg-yellow-900/20 text-yellow-300 border-yellow-500/30' :
+                    'bg-red-900/20 text-red-300 border-red-500/30'
+                  } border`}>
                     {selectedIdea.difficulty}
                   </span>
-                  <span className="text-sm font-medium text-primary">
+                  <span className="text-sm font-medium text-blue-400">
                     {selectedIdea.estimated_cost}
                   </span>
                 </div>
               </div>
+              <button
+                onClick={() => setSelectedIdea(null)}
+                className="text-gray-400 hover:text-white transition-colors text-2xl"
+              >
+                ×
+              </button>
             </div>
 
             <div className="space-y-6">
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                <h3 className="font-semibold text-white mb-2">
                   Problem Statement
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400">
+                <p className="text-gray-400">
                   {selectedIdea.problem_statement}
                 </p>
               </div>
 
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                <h3 className="font-semibold text-white mb-2">
                   Working Principle
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400">
+                <p className="text-gray-400">
                   {selectedIdea.working_principle}
                 </p>
               </div>
 
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                <h3 className="font-semibold text-white mb-2">
                   Required Components
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {selectedIdea.components?.map((component, index) => (
                     <span
                       key={index}
-                      className="px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm text-gray-700 dark:text-gray-300"
+                      className="px-3 py-2 bg-gray-700 rounded-lg text-sm text-gray-300"
                     >
                       {component}
                     </span>
@@ -527,10 +473,10 @@ const AIIdeaGeneration = () => {
 
               {selectedIdea.innovation_elements && selectedIdea.innovation_elements.length > 0 && (
                 <div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                  <h3 className="font-semibold text-white mb-2">
                     Innovation Elements
                   </h3>
-                  <ul className="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400">
+                  <ul className="list-disc list-inside space-y-1 text-gray-400">
                     {selectedIdea.innovation_elements.map((element, index) => (
                       <li key={index}>{element}</li>
                     ))}
@@ -538,29 +484,16 @@ const AIIdeaGeneration = () => {
                 </div>
               )}
 
-              {selectedIdea.scalability_options && selectedIdea.scalability_options.length > 0 && (
-                <div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
-                    Scalability Options
-                  </h3>
-                  <ul className="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400">
-                    {selectedIdea.scalability_options.map((option, index) => (
-                      <li key={index}>{option}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="flex items-center space-x-3 pt-4 border-t border-gray-200 dark:border-gray-600">
+              <div className="flex items-center space-x-3 pt-4 border-t border-gray-600">
                 <button
                   onClick={() => {
                     handleSaveIdea(selectedIdea);
                     setSelectedIdea(null);
                   }}
                   disabled={savedIdeas.has(selectedIdea.id)}
-                  className={`btn-primary flex items-center space-x-2 ${
-                    savedIdeas.has(selectedIdea.id) ? 'bg-green-500 hover:bg-green-600' : ''
-                  }`}
+                  className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
+                    savedIdeas.has(selectedIdea.id) ? 'bg-green-600 hover:bg-green-700' : 'bg-blue-600 hover:bg-blue-700'
+                  } text-white flex items-center space-x-2`}
                 >
                   <Heart className={`h-4 w-4 ${savedIdeas.has(selectedIdea.id) ? 'fill-current' : ''}`} />
                   <span>{savedIdeas.has(selectedIdea.id) ? 'Saved' : 'Save Idea'}</span>
@@ -568,7 +501,7 @@ const AIIdeaGeneration = () => {
                 
                 <button
                   onClick={() => handleShareIdea(selectedIdea)}
-                  className="btn-outline flex items-center space-x-2"
+                  className="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium flex items-center space-x-2"
                 >
                   <Share2 className="h-4 w-4" />
                   <span>Share</span>
@@ -576,10 +509,8 @@ const AIIdeaGeneration = () => {
               </div>
             </div>
           </div>
-        )}
-      </EnhancedModal>
-
-      <DevelopedByFooter />
+        </div>
+      )}
     </div>
   );
 };
