@@ -266,7 +266,7 @@ const AIIdeaGeneration = () => {
         )}
 
         {/* Error State */}
-        {generateIdeasMutation.isError && (
+        {error && (
           <div className="text-center py-16">
             <div className="text-red-500 mb-4">
               <AlertCircle className="h-16 w-16 mx-auto" />
@@ -275,11 +275,11 @@ const AIIdeaGeneration = () => {
               Generation Failed
             </h3>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Unable to generate project ideas. Please check your connection and try again.
+              {error}
             </p>
             <div className="flex items-center justify-center space-x-4">
               <button
-                onClick={() => navigate('/component-selection')}
+                onClick={() => navigate('/components')}
                 className="btn-outline"
               >
                 Change Components
