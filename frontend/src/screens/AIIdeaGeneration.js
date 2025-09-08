@@ -1,13 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useMutation } from 'react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, RefreshCw, Heart, Share2, Eye, Bookmark, Lightbulb, Zap, AlertCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-import { apiService } from '../services/apiService';
 import { useUser } from '../contexts/UserContext';
-import LoadingSpinner from '../components/common/LoadingSpinner';
 import AdvancedLoadingSpinner from '../components/common/AdvancedLoadingSpinner';
 import AnimatedCard from '../components/common/AnimatedCard';
 import EnhancedModal from '../components/common/EnhancedModal';
