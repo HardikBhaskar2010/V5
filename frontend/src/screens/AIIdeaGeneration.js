@@ -214,7 +214,7 @@ const AIIdeaGeneration = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Loading State */}
-        {generateIdeasMutation.isLoading && (
+        {isLoading && (
           <div className="flex flex-col items-center justify-center py-16">
             <AdvancedLoadingSpinner 
               size="xl" 
