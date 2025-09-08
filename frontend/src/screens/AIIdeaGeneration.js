@@ -5,12 +5,21 @@ import toast from 'react-hot-toast';
 
 const AIIdeaGeneration = () => {
   const navigate = useNavigate();
-  const { selectedComponents, userPreferences, incrementStat } = useUser();
   const [generatedIdeas, setGeneratedIdeas] = useState([]);
   const [selectedIdea, setSelectedIdea] = useState(null);
   const [savedIdeas, setSavedIdeas] = useState(new Set());
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  
+  // Get selected components from localStorage instead of context
+  const [selectedComponents] = useState(() => {
+    try {
+      const saved = localStorage.getItem('selectedComponents');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
 
   // Sample ideas for demonstration
   const sampleIdeas = [
