@@ -24,13 +24,41 @@ export const UserProvider = ({ children }) => {
   const loadUserData = async () => {
     setLoading(true);
     try {
-      const [preferences, stats] = await Promise.all([
-        apiService.getUserPreferences(),
-        apiService.getUserStats()
-      ]);
+      // Skip Firebase API calls for now to prevent hanging
+      console.log("💡 Skipping Firebase API calls - using local storage only");
       
-      setUserPreferences(preferences);
-      setUserStats(stats);
+      // Load from localStorage instead
+      const savedPreferences = localStorage.getItem('userPreferences');
+      const savedStats = localStorage.getItem('userStats');
+      
+      if (savedPreferences) {
+        setUserPreferences(JSON.parse(savedPreferences));
+      } else {
+        // Set default preferences
+        const defaultPrefs = {
+          skill_level: 'Beginner',
+          selected_themes: [],
+          preferred_duration: '1-2 hours',
+          team_size: 'Individual',
+          interests: []
+        };
+        setUserPreferences(defaultPrefs);
+        localStorage.setItem('userPreferences', JSON.stringify(defaultPrefs));
+      }
+      
+      if (savedStats) {
+        setUserStats(JSON.parse(savedStats));
+      } else {
+        // Set default stats  
+        const defaultStats = {
+          ideas_generated: 0,
+          components_selected: 0,
+          projects_completed: 0
+        };
+        setUserStats(defaultStats);
+        localStorage.setItem('userStats', JSON.stringify(defaultStats));
+      }
+      
     } catch (error) {
       console.error('Error loading user data:', error);
     } finally {
