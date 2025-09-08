@@ -16,6 +16,8 @@ const AIIdeaGeneration = () => {
   const [generatedIdeas, setGeneratedIdeas] = useState([]);
   const [selectedIdea, setSelectedIdea] = useState(null);
   const [savedIdeas, setSavedIdeas] = useState(new Set());
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const generateIdeasMutation = useMutation(apiService.generateIdeas, {
     onSuccess: (data) => {
