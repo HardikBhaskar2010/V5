@@ -77,11 +77,14 @@ const TestComponentsScreen = ({ onNavigate }) => {
       setSelectedComponents(JSON.parse(savedComponents));
     }
 
-    // Simulate loading components
-    setTimeout(() => {
+    // Simulate loading components with proper cleanup
+    const timer = setTimeout(() => {
       setComponents(sampleComponents);
       setLoading(false);
     }, 800);
+
+    // Cleanup function to prevent memory leaks
+    return () => clearTimeout(timer);
   }, []);
 
   // Handle adding component to project
