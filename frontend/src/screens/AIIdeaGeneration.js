@@ -409,7 +409,7 @@ const AIIdeaGeneration = () => {
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                         onClick={() => handleSaveIdea(idea)}
-                        disabled={savedIdeas.has(idea.id) || saveIdeaMutation.isLoading}
+                        disabled={savedIdeas.has(idea.id)}
                         className={`btn-primary text-sm py-2 px-3 ${
                           savedIdeas.has(idea.id) ? 'bg-green-500 hover:bg-green-600' : ''
                         }`}
