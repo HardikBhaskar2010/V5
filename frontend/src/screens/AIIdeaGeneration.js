@@ -117,7 +117,7 @@ const AIIdeaGeneration = () => {
   useEffect(() => {
     if (selectedComponents.length === 0) {
       toast.error('Please select components first');
-      navigate('/component-selection');
+      navigate('/components');
       return;
     }
     
@@ -125,23 +125,8 @@ const AIIdeaGeneration = () => {
     generateIdeas();
   }, []);
 
-  const generateIdeas = () => {
-    const request = {
-      selected_components: selectedComponents.map(comp => comp.name),
-      user_preferences: userPreferences,
-      count: 5
-    };
-    
-    generateIdeasMutation.mutate(request);
-  };
-
   const handleSaveIdea = (idea) => {
-    const savedIdea = {
-      ...idea,
-      components: idea.components || selectedComponents.map(comp => comp.name)
-    };
-    
-    saveIdeaMutation.mutate(savedIdea);
+    saveIdea(idea);
   };
 
   const handleShareIdea = (idea) => {
