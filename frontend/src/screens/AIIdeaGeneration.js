@@ -434,7 +434,7 @@ const AIIdeaGeneration = () => {
         )}
 
         {/* Empty State */}
-        {!generateIdeasMutation.isLoading && !generateIdeasMutation.isError && generatedIdeas.length === 0 && (
+        {!isLoading && !error && generatedIdeas.length === 0 && (
           <div className="text-center py-16">
             <div className="text-gray-400 mb-4">
               <Zap className="h-16 w-16 mx-auto" />
