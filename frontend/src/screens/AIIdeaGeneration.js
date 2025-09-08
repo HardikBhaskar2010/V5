@@ -19,28 +19,100 @@ const AIIdeaGeneration = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const generateIdeasMutation = useMutation(apiService.generateIdeas, {
-    onSuccess: (data) => {
-      setGeneratedIdeas(data);
-      toast.success('Ideas generated successfully!');
-      incrementStat('ideas_generated', data.length);
+  // Sample ideas for demonstration
+  const sampleIdeas = [
+    {
+      id: 'idea_1',
+      title: 'Smart Home Security System',
+      description: 'Arduino-based security system with motion detection and remote monitoring',
+      difficulty: 'Intermediate',
+      availability: 'Available',
+      estimated_cost: '₹1500-2000',
+      components: ['Arduino Uno', 'PIR Motion Sensor', 'ESP32 DevKit'],
+      problem_statement: 'Create a cost-effective home security solution that can detect motion and send alerts to your smartphone',
+      working_principle: 'PIR sensor detects motion, Arduino processes the signal, ESP32 sends notifications via WiFi',
+      innovation_elements: ['Remote monitoring via mobile app', 'Low power consumption', 'Easy installation'],
+      scalability_options: ['Add camera module', 'Multiple sensor zones', 'Integration with smart home systems']
     },
-    onError: (error) => {
-      toast.error('Failed to generate ideas. Please try again.');
-      console.error('Generate ideas error:', error);
+    {
+      id: 'idea_2', 
+      title: 'Automated Plant Watering System',
+      description: 'IoT-enabled plant care system with soil moisture sensing and automatic watering',
+      difficulty: 'Beginner',
+      availability: 'Available',
+      estimated_cost: '₹800-1200',
+      components: ['Arduino Uno', 'Servo Motor SG90', 'Ultrasonic Sensor HC-SR04'],
+      problem_statement: 'Automate plant watering to ensure optimal growth while conserving water',
+      working_principle: 'Soil moisture sensor triggers servo-controlled valve when plants need water',
+      innovation_elements: ['Moisture-based automation', 'Water conservation', 'Plant health monitoring'],
+      scalability_options: ['Multiple plant zones', 'Weather integration', 'Growth tracking']
+    },
+    {
+      id: 'idea_3',
+      title: 'RGB LED Mood Lighting',
+      description: 'Programmable ambient lighting system with music sync and color patterns',
+      difficulty: 'Beginner',
+      availability: 'Available', 
+      estimated_cost: '₹600-900',
+      components: ['Arduino Uno', 'LED Strip WS2812B', 'Ultrasonic Sensor HC-SR04'],
+      problem_statement: 'Create dynamic ambient lighting that responds to environment and music',
+      working_principle: 'Arduino controls addressable LEDs with programmed patterns and sensor inputs',
+      innovation_elements: ['Music synchronization', 'Color psychology', 'Energy efficient LEDs'],
+      scalability_options: ['Voice control', 'Mobile app control', 'Room-wide installation']
     }
-  });
+  ];
 
-  const saveIdeaMutation = useMutation(apiService.saveIdea, {
-    onSuccess: (data) => {
-      setSavedIdeas(prev => new Set([...prev, data.id]));
+  // Replace useMutation with regular async functions
+  const generateIdeas = async () => {
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      // Filter ideas based on selected components (simple matching)
+      const filteredIdeas = sampleIdeas.filter(idea => 
+        selectedComponents.some(comp => 
+          idea.components.includes(comp.name)
+        )
+      );
+      
+      const ideasToShow = filteredIdeas.length > 0 ? filteredIdeas : sampleIdeas;
+      setGeneratedIdeas(ideasToShow);
+      
+      toast.success('Ideas generated successfully!');
+      if (incrementStat) {
+        incrementStat('ideas_generated', ideasToShow.length);
+      }
+    } catch (error) {
+      setError('Failed to generate ideas. Please try again.');
+      console.error('Generate ideas error:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const saveIdea = async (idea) => {
+    try {
+      // Simulate save to localStorage
+      const savedIdeasList = JSON.parse(localStorage.getItem('savedIdeas') || '[]');
+      const ideaToSave = {
+        ...idea,
+        savedAt: new Date().toISOString(),
+        components: idea.components || selectedComponents.map(comp => comp.name)
+      };
+      
+      savedIdeasList.push(ideaToSave);
+      localStorage.setItem('savedIdeas', JSON.stringify(savedIdeasList));
+      
+      setSavedIdeas(prev => new Set([...prev, idea.id]));
       toast.success('Idea saved to your library!');
-    },
-    onError: (error) => {
+    } catch (error) {
       toast.error('Failed to save idea');
       console.error('Save idea error:', error);
     }
-  });
+  };
 
   useEffect(() => {
     if (selectedComponents.length === 0) {
