@@ -190,7 +190,7 @@ const AIIdeaGeneration = () => {
 
             <div className="flex items-center space-x-3">
               <button
-                onClick={() => navigate('/ideas-library')}
+                onClick={() => navigate('/library')}
                 className="btn-outline flex items-center space-x-2"
               >
                 <Bookmark className="h-4 w-4" />
@@ -200,10 +200,10 @@ const AIIdeaGeneration = () => {
               {generatedIdeas.length > 0 && (
                 <button
                   onClick={generateIdeas}
-                  disabled={generateIdeasMutation.isLoading}
+                  disabled={isLoading}
                   className="btn-primary flex items-center space-x-2"
                 >
-                  <RefreshCw className={`h-4 w-4 ${generateIdeasMutation.isLoading ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
                   <span>Generate More</span>
                 </button>
               )}
